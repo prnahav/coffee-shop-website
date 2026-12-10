@@ -36,6 +36,7 @@ import HeroSection from "./components/HeroSection";
 import RibbonTicker from "./components/RibbonTicker";
 import FeaturesSection from "./components/FeaturesSection";
 import ProductShowcase from "./components/ProductShowcase";
+import CtaSection from "./components/CtaSection";
 
 import imgEthiopianHarrar from "./assets/Ethiopian-Harrar-Bag.png";
 import imgColombianSupremo from "./assets/Colombian-Supremo-Bag.png";
@@ -227,6 +228,9 @@ export default function App() {
        </section>
 
       {/* CTA */}
+        <section className="bg-cta">
+          <CtaSection />
+        </section>
 
       {/* About */}
 
