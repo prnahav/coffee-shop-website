@@ -58,8 +58,14 @@ export default function ShoppingCart({
             <div className="shopping-cart-item" key={item.id}>
               <div>
                 <p className="shopping-cart-item-name">{item.name}</p>
+                {item.subscription && (
+                  <p className="shopping-cart-subscription">
+                    {item.subscription.bagSize} · {item.subscription.deliveryInterval}
+                  </p>
+                )}
                 <p className="shopping-cart-item-price">
                   ${item.price.toFixed(2)}
+                  {item.subscription ? " per delivery" : ""}
                 </p>
               </div>
               <div className="shopping-cart-item-controls">
@@ -96,7 +102,11 @@ export default function ShoppingCart({
 
       <div className="shopping-cart-footer">
         <div>
-          <p className="shopping-cart-total-label">Total</p>
+          <p className="shopping-cart-total-label">
+            {items.some((item) => item.subscription)
+              ? "First delivery subtotal"
+              : "Total"}
+          </p>
           <p className="shopping-cart-total-value">${total.toFixed(2)}</p>
         </div>
         <Button variant="accent" size="md" className="w-full">

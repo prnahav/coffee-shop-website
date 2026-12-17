@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="100" viewBox="0 0 1300 100">
+  <defs>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8ead8" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#d7c2a8" stop-opacity=".2"/>
+    </linearGradient>
+    <filter id="soft" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <g fill="url(#cloud)" filter="url(#soft)">
+    <path d="M45 73c0-12 10-21 23-21 5-18 29-24 42-8 14-7 31 2 31 18 13 0 21 8 21 18H45Z"/>
+    <path d="M478 58c0-13 11-23 25-23 6-20 33-26 47-8 16-8 35 3 34 20 15 0 23 9 23 20H478Z"/>
+    <path d="M985 75c0-11 9-19 21-19 5-17 27-22 39-7 13-7 29 2 29 17 12 0 19 7 19 17H985Z"/>
+  </g>
+</svg>

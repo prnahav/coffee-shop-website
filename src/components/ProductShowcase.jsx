@@ -31,6 +31,7 @@
 //   imgPanamaGeisha, imgKona, imgGuatemalaAntigua
 
 /* --- YOUR IMPORTS GO HERE --- */
+import { useState } from "react";
 import { motion as Motion } from "framer-motion";
 import ScrollReveal, { StaggerContainer, StaggerItem } from "./ui/ScrollReveal";
 import Badge from "./ui/Badge";
@@ -106,6 +107,46 @@ import Separator from "./ui/Separator";
 
 /* --- YOUR COMPONENT CODE GOES HERE --- */
 export default function ProductShowcase({ products = [], addToCart }) {
+    const [roastFilter, setRoastFilter] = useState("");
+    const [originFilter, setOriginFilter] = useState("");
+    const [notesSearch, setNotesSearch] = useState("");
+    const [sortBy, setSortBy] = useState("popularity");
+
+    const roastOptions = [...new Set(products.map((product) => product.roast))].sort();
+    const originOptions = [...new Set(products.map((product) => product.origin))].sort();
+    const hasActiveFilters = roastFilter || originFilter || notesSearch.trim();
+
+    const search = notesSearch.trim().toLocaleLowerCase();
+    const visibleProducts = products
+        .map((product, index) => ({ product, index }))
+        .filter(({ product }) =>
+            (!roastFilter || product.roast === roastFilter) &&
+            (!originFilter || product.origin === originFilter) &&
+            (!search || product.notes.toLocaleLowerCase().includes(search))
+        )
+        .sort((first, second) => {
+            if (sortBy === "price-ascending") {
+                return first.product.price - second.product.price || first.index - second.index;
+            }
+
+            if (sortBy === "price-descending") {
+                return second.product.price - first.product.price || first.index - second.index;
+            }
+
+            const popularityDifference =
+                Number(second.product.badge === "Best Seller") -
+                Number(first.product.badge === "Best Seller");
+            return popularityDifference || first.index - second.index;
+        })
+        .map(({ product }) => product);
+
+    const clearFilters = () => {
+        setRoastFilter("");
+        setOriginFilter("");
+        setNotesSearch("");
+        setSortBy("popularity");
+    };
+
     return (
         <div className="product-showcase">
             <ScrollReveal animation="fadeUp">
@@ -132,8 +173,67 @@ export default function ProductShowcase({ products = [], addToCart }) {
                 </p>
             </ScrollReveal>
 
+            <div className="product-filters" aria-label="Filter and sort products">
+                <label className="product-filter">
+                    <span>Roast</span>
+                    <select
+                        value={roastFilter}
+                        onChange={(event) => setRoastFilter(event.target.value)}
+                    >
+                        <option value="">All roasts</option>
+                        {roastOptions.map((roast) => (
+                            <option key={roast} value={roast}>{roast}</option>
+                        ))}
+                    </select>
+                </label>
+
+                <label className="product-filter">
+                    <span>Origin</span>
+                    <select
+                        value={originFilter}
+                        onChange={(event) => setOriginFilter(event.target.value)}
+                    >
+                        <option value="">All origins</option>
+                        {originOptions.map((origin) => (
+                            <option key={origin} value={origin}>{origin}</option>
+                        ))}
+                    </select>
+                </label>
+
+                <label className="product-filter">
+                    <span>Tasting notes</span>
+                    <input
+                        type="search"
+                        value={notesSearch}
+                        onChange={(event) => setNotesSearch(event.target.value)}
+                        placeholder="Try chocolate or citrus"
+                    />
+                </label>
+
+                <label className="product-filter">
+                    <span>Sort by</span>
+                    <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                        <option value="popularity">Most popular</option>
+                        <option value="price-ascending">Price: low to high</option>
+                        <option value="price-descending">Price: high to low</option>
+                    </select>
+                </label>
+            </div>
+
+            <div className="product-filter-summary">
+                <span role="status" aria-live="polite">
+                    Showing {visibleProducts.length} of {products.length} coffees
+                </span>
+                {hasActiveFilters && (
+                    <Button variant="ghost" size="sm" onClick={clearFilters}>
+                        Clear filters
+                    </Button>
+                )}
+            </div>
+
+            {visibleProducts.length ? (
             <StaggerContainer staggerDelay={0.1} className="product-grid">
-                { products.map((product) => (
+                { visibleProducts.map((product) => (
                     <StaggerItem key={product.name} animation="fadeUp">
                         <Motion.div 
                             className="product-card"
@@ -149,7 +249,7 @@ export default function ProductShowcase({ products = [], addToCart }) {
                             <div className="product-card-info">
                                 <div className="product-card-header">
                                     <h3>{product.name}</h3>
-                                    <span className="product-price">{product.price}</span>
+                                    <span className="product-price">${product.price.toFixed(2)}</span>
                                 </div>
                                 <p className="product-origin">
                                     {product.origin} · {product.roast} Roast
@@ -170,6 +270,11 @@ export default function ProductShowcase({ products = [], addToCart }) {
                     </StaggerItem>
                 )) }
             </StaggerContainer>
+            ) : (
+                <p className="product-filter-empty" role="status">
+                    No coffees match those filters. Try a different search or clear the filters.
+                </p>
+            )}
 
             <ScrollReveal animation="fadeUp" delay={0.2}>
                 <div className="product-showcase-cta">

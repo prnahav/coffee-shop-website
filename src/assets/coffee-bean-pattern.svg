@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700">
+  <defs>
+    <linearGradient id="roast" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c49368"/>
+      <stop offset=".48" stop-color="#805333"/>
+      <stop offset="1" stop-color="#49301f"/>
+    </linearGradient>
+    <g id="bean">
+      <path d="M0-7c4-2 8 2 8 6 1 4-3 9-7 8-5 0-10-4-9-9 0-4 4-7 8-5Z" fill="url(#roast)" stroke="#d7ae83" stroke-opacity=".52" stroke-width=".8"/>
+      <path d="M-4-5c3 2 1 4 3 6 1 2 3 3 5 5" fill="none" stroke="#382418" stroke-opacity=".8" stroke-linecap="round" stroke-width="1.1"/>
+      <path d="M-5-4c-2 3 0 6 2 7" fill="none" stroke="#f0c99a" stroke-opacity=".46" stroke-linecap="round" stroke-width=".8"/>
+    </g>
+  </defs>
+  <use href="#bean" transform="translate(88 98) rotate(-23) scale(.58)"/>
+  <use href="#bean" transform="translate(355 165) rotate(31) scale(.9)"/>
+  <use href="#bean" transform="translate(518 335) rotate(-7) scale(.48)"/>
+  <use href="#bean" transform="translate(190 454) rotate(44) scale(.76)"/>
+  <use href="#bean" transform="translate(468 628) rotate(-12) scale(.62)"/>
+</svg>

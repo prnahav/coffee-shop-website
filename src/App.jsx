@@ -36,6 +36,9 @@ import HeroSection from "./components/HeroSection";
 import RibbonTicker from "./components/RibbonTicker";
 import FeaturesSection from "./components/FeaturesSection";
 import ProductShowcase from "./components/ProductShowcase";
+import SubscriptionSelector from "./components/SubscriptionSelector";
+import WeatherEffects from "./components/WeatherEffects";
+import CoffeeQuiz from "./components/CoffeeQuiz";
 import CtaSection from "./components/CtaSection";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
@@ -79,6 +82,7 @@ const productCatalog = [
       origin: "Ethiopia",
       price: 18.99,
       roast: "Medium",
+      flavorProfile: "fruity",
       notes: "Blueberry, dark chocolate, wine",
       image: imgEthiopianHarrar,
       badge: "Best Seller"
@@ -89,6 +93,7 @@ const productCatalog = [
       origin: "Colombia",
       price: 16.99,
       roast: "Medium Dark",
+      flavorProfile: "rich",
       notes: "Caramel, nutty smooth finish",
       image: imgColombianSupremo,
       badge: null
@@ -99,6 +104,7 @@ const productCatalog = [
       origin: "Kenya",
       price: 21.99,
       roast: "Light",
+      flavorProfile: "fruity",
       notes: "Bright citrus, black currant, floral",
       image: imgKenyaAA,
       badge: "Staff Pick"
@@ -109,6 +115,7 @@ const productCatalog = [
       origin: "Panama",
       price: 34.99,
       roast: "Light",
+      flavorProfile: "fruity",
       notes: "Jasmine, bergamot, tropical fruit",
       image: imgPanamaGeisha,
       badge: "Limited"
@@ -119,6 +126,7 @@ const productCatalog = [
       origin: "Hawaii",
       price: 29.99,
       roast: "Medium",
+      flavorProfile: "balanced",
       notes: "Brown sugar, macadamia, mild acidity",
       image: imgKona,
       badge: null
@@ -129,6 +137,7 @@ const productCatalog = [
       origin: "Guatemala",
       price: 17.99,
       roast: "Dark",
+      flavorProfile: "rich",
       notes: "Cocoa, spice, smoky sweetness",
       image: imgGuatemalaAntigua,
       badge: "New"
@@ -209,6 +218,8 @@ export default function App() {
         }
       />
 
+      <WeatherEffects />
+
       {/* Hero */}
         <section className="hero bg-hero">
           <div className="hero-grid">
@@ -226,9 +237,17 @@ export default function App() {
         </section>
 
       {/* Product Showcase */}
+      <section className="bg-cta" id="coffee-quiz">
+        <CoffeeQuiz products={productCatalog} addToCart={addToCart} />
+      </section>
+
        <section className="bg-cta">
         <ProductShowcase products={productCatalog} addToCart={addToCart}/>
        </section>
+
+      <section className="bg-cta" id="subscription">
+        <SubscriptionSelector products={productCatalog} addToCart={addToCart} />
+      </section>
 
       {/* CTA */}
         <section className="bg-cta">

@@ -87,7 +87,7 @@ const navigation  = {
         { name: "All Coffee", href: "#shop" },
         { name: "Single Origin", href: "#shop" },
         { name: "Blends", href: "#shop" },
-        { name: "Subscriptions", href: "#" },
+        { name: "Subscriptions", href: "#subscription" },
     ],
     company: [
         { name: "About", href: "#about" },

@@ -121,6 +121,7 @@ export default function NavBar({ toggleCart, theme, onToggleTheme }) {
         {/* Desktop Nav */}
         <nav className="nav-links hidden items-center gap-10 md:flex">
           <a href="#home">Home</a>
+          <a href="#coffee-quiz">Coffee Quiz</a>
           <a href="#shop">Shop Coffee</a>
           <a href="#about">Our Story</a>
           <a href="#contact">Contact Us</a>
@@ -178,6 +179,13 @@ export default function NavBar({ toggleCart, theme, onToggleTheme }) {
                 className="text-base font-semibold"
               >
                 Home
+              </a>
+              <a
+                href="#coffee-quiz"
+                onClick={closeMenu}
+                className="text-base font-semibold"
+              >
+                Coffee Quiz
               </a>
               <a
                 href="#shop"
